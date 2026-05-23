@@ -1,48 +1,48 @@
 # YouTube Converter
 
-A dead simple terminal tool to download YouTube videos or playlists as mp3/mp4 in the best quality available. No GUI, no bloat, just paste and go.
+Paste a YouTube link, pick mp3 or mp4, done. That's literally it.
 
-## What it does
+Works with single videos and full playlists. Always downloads the best quality. Runs entirely in your terminal — no browser, no sketchy websites, no ads.
 
-- Downloads single videos or entire playlists
-- Lets you pick between mp3 (audio) and mp4 (video)
-- Always grabs the highest quality available
-- Skips files that already exist (asks before re-downloading)
-- Loops so you can keep pasting links until you're done
+## Getting started
 
-## Setup
-
-You need Python 3.8+ installed. That's it.
+Make sure you have Python 3.8 or newer. Then either install deps yourself:
 
 ```
 pip install -r requirements.txt
 ```
 
-Or just run the script directly — it installs what it needs on first run.
-
-## Usage
+Or just run it and it'll grab what it needs:
 
 ```
 python download.py
 ```
 
-Downloads go into a `Music` folder next to the script.
-
-Want a different folder? Pass it as an argument:
+Files land in a `Music` folder right next to the script. If you want them somewhere else:
 
 ```
-python download.py Downloads
+python download.py D:\Songs
 ```
 
-Then just paste a YouTube link, pick your format, and let it rip. Press `Ctrl+C` when you're done.
+## How it works
 
-## Works with
+1. You paste a link
+2. You pick mp3 or mp4 (arrow keys)
+3. It downloads
+4. It asks for the next link — keep going or hit `Ctrl+C` to bail
 
-- Single video links (`youtu.be/...` or `youtube.com/watch?v=...`)
-- Playlist links (`youtube.com/playlist?list=...`)
-- Video links that are part of a playlist (`&list=` in the URL)
+If a file with the same name already exists, it'll ask before downloading again. No wasted bandwidth.
 
-## Dependencies
+## What links work
 
-- [pytubefix](https://github.com/JuanBindez/pytubefix) — handles the actual downloading
-- [InquirerPy](https://github.com/kazhala/InquirerPy) — the interactive menu in terminal
+Pretty much anything YouTube:
+
+- `youtu.be/...`
+- `youtube.com/watch?v=...`
+- `youtube.com/playlist?list=...`
+- Video links with `&list=` in them (downloads the whole playlist)
+
+## Built with
+
+- [pytubefix](https://github.com/JuanBindez/pytubefix) — does the heavy lifting
+- [InquirerPy](https://github.com/kazhala/InquirerPy) — makes the terminal menu look nice
